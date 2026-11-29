@@ -12,11 +12,24 @@ Reflections get translated for everyone, so Ah Ma can write in Chinese and Sarah
 
 It's built on the [YouVersion Platform SDK for Swift](https://github.com/youversion/platform-sdk-swift) (Apache-2.0).
 
+## About this fork
+
+This is my personal copy of [JWHaan/Valley](https://github.com/JWHaan/Valley), the repo our team
+built Valley in over the weekend of Indigitous #HACK SG (27–29 Nov 2026). The team was:
+
+- **Evan Yap** (me): team lead and integration. I built the language profile and onboarding,
+  the hidden demo persona switcher, Home → Today, the group switcher and "Start a group" flow,
+  and the pitch.
+- **Jiawei**: the Bible reader and the other-language pane.
+- **Kynaston**: plans, Supabase, groups and the translation pipeline.
+
+The team repo is the source of truth. I pull from it to keep this copy up to date.
+
 ## What you need
 
 - **Xcode 27+** with the iOS 27 simulator runtime
 - A **YouVersion Platform app key**. You can register at [platform.youversion.com](https://platform.youversion.com/),
-  or ask the team for the shared Valley key.
+  (The team's shared key isn't in this repo.)
 
 > Heads up on Xcode 27: Apple replaced `Simulator.app` with **Device Hub**. It opens on its own
 > when you run from Xcode. If you need to focus a booted device yourself, use
@@ -27,7 +40,7 @@ It's built on the [YouVersion Platform SDK for Swift](https://github.com/youvers
 1. Clone the repo:
 
    ```bash
-   git clone git@github.com:JWHaan/Valley.git
+   git clone https://github.com/evanyap7/Valley.git
    cd Valley
    ```
 
@@ -39,7 +52,8 @@ It's built on the [YouVersion Platform SDK for Swift](https://github.com/youvers
 
 3. Open `Valley/AppKey.swift` and fill in:
    - `key`: the YouVersion app key (replace `PASTE_YOUR_APP_KEY_HERE`)
-   - `supabaseURL` / `supabaseAnonKey`: the team Supabase project (anon key only, ask Kynaston)
+   - `supabaseURL` / `supabaseAnonKey`: your own Supabase project (anon key only). You can leave
+     these as placeholders. The app then runs offline on seeded demo data (see *Plans and groups*).
 
    If you have an older `AppKey.swift`, copy the sample again. Old copies don't have the Supabase
    fields and you'll get `type 'ValleyAppKey' has no member 'supabaseURL'`.
