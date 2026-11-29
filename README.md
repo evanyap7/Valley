@@ -1,29 +1,81 @@
 # Valley
 
-**Watch the demo: [youtu.be/yOhnSBFlQps](https://youtu.be/yOhnSBFlQps)**
+**One Bible plan, read together, each person in their own language.**
+
+An iOS app I led and built with two teammates in 48 hours at Indigitous #HACK SG (27–29 Nov 2026),
+for the YouVersion BridgeWord challenge.
+
+**[Watch the demo](https://youtu.be/yOhnSBFlQps)**
 
 [![Valley demo video](https://img.youtube.com/vi/yOhnSBFlQps/hqdefault.jpg)](https://youtu.be/yOhnSBFlQps)
 
-Valley is the iOS app we built for the YouVersion BridgeWord hackathon. A lot of families and church
-groups here read the Bible in different languages. Grandma reads in Chinese, the kids read in
-English, and when everyone tries to go through a plan together, someone gets left out. Valley lets a
-group read the same plan, each person in their own language, and still talk about it together.
-Reflections get translated for everyone, so Ah Ma can write in Chinese and Sarah reads it in English.
+## The problem
 
-It's built on the [YouVersion Platform SDK for Swift](https://github.com/youversion/platform-sdk-swift) (Apache-2.0).
+In a lot of Singaporean families and church groups, people read the Bible in different languages:
+Grandma in Chinese, the kids in English, a friend in Malay or Tamil. Reading apps assume everyone
+in a group shares one language. In practice, someone always gets left out of the plan and out of
+the conversation.
 
-## About this fork
+## What Valley does
 
-This is my personal copy of [JWHaan/Valley](https://github.com/JWHaan/Valley), the repo our team
-built Valley in over the weekend of Indigitous #HACK SG (27–29 Nov 2026). The team was:
+- **A shared reading plan, in every reader's own language.** Scripture comes from a licensed
+  translation wherever one exists. A machine-translated day is clearly labelled and links back to
+  the original.
+- **Reflections that translate themselves.** Ah Ma writes in Chinese, Sarah reads it in English,
+  and the reflection arrives live for the whole group.
+- **Groups across borders.** Anyone can start a group, pick a plan and invite friends. The group
+  shows who has read today and how the week is going.
+- **A reader for people who live in two languages.** You can peek at a verse in your other
+  language, compare versions side by side, or open a clearly labelled study aid.
+- **Four languages in the UI:** English, 简体中文, Bahasa Melayu and தமிழ்.
 
-- **Evan Yap** (me): team lead and integration. I built the language profile and onboarding,
-  the hidden demo persona switcher, Home → Today, the group switcher and "Start a group" flow,
-  and the pitch.
-- **Jiawei**: the Bible reader and the other-language pane.
-- **Kynaston**: plans, Supabase, groups and the translation pipeline.
+## My role
 
-The team repo is the source of truth. I pull from it to keep this copy up to date.
+I was team lead and wrote about 80% of the repo's commits. I owned the parts that tie the app
+together:
+
+- **Language profile and onboarding.** `LanguageProfileStore` is the shared contract that tells
+  every screen which languages a person reads in.
+- **Home, Community and groups.** The Today cards, the one-page Community feed, the group switcher
+  and the "Start a group" flow.
+- **Integration and polish.** I merged the reader and plans work, then hardened it for a live demo:
+  offline messaging, retry when a reflection fails to send, legible text in dark mode, 44 pt touch
+  targets, shared motion tokens and VoiceOver labels.
+- **Measuring it.** I built on-device probes and self-checks, ran an overnight rehearsal on a real
+  iPhone over 5G, and wrote up the results with their limits in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+- **The pitch.** The demo script, the slides and the product film.
+
+**Teammates:** Jiawei built the Bible reader and the other-language pane. Kynaston built the plans,
+the Supabase backend and the translation pipeline. The original team repo is
+[JWHaan/Valley](https://github.com/JWHaan/Valley); this is my copy of it.
+
+## How it works
+
+| Layer | What we used |
+|---|---|
+| App | Swift and SwiftUI on iOS 27, built on the [YouVersion Platform SDK](https://github.com/youversion/platform-sdk-swift) 5.7 for licensed Bible text |
+| Backend | Supabase: Postgres, Realtime for live check-ins and reflections, and a `translate` Edge Function |
+| Translation | Apple's on-device translation first. If that isn't available, the Edge Function calls Gemma 4 (open weights) running in Ollama on a laptop, through a Cloudflare tunnel, with an optional hosted fallback |
+| Offline | The app runs fully on seeded demo data with no backend, so the demo can't be broken by bad Wi-Fi |
+
+Some design decisions worth reading about in [docs/DESIGN_RATIONALE.md](docs/DESIGN_RATIONALE.md):
+
+- Licensed Scripture comes first. We never machine-translate Bible text when a licensed version
+  exists, and anything machine-made is labelled.
+- The UI follows each person's profile language, while the content follows the group's plan.
+- Built for older readers like Ah Ma: VoiceOver labels, large touch targets and calm, unhurried motion.
+
+## What's real and what's simulated
+
+I'd rather be upfront about this. The personas (Sarah, Wei and Ah Ma) and the eight friends are
+made up, and there are no real accounts. The database uses an open demo policy, and the translation
+model runs on a laptop. There's no licensed Malay Bible yet, so we fall back to English and say so.
+The Malay and Tamil strings haven't been checked by a native speaker. The full list is in
+[What's real and what isn't](#whats-real-and-what-isnt) below.
+
+---
+
+# Running it yourself
 
 ## What you need
 
