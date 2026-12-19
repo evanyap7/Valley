@@ -2,7 +2,7 @@
 
 **One Bible plan, read together, each person in their own language.**
 
-An iOS app I led and built with two teammates in 48 hours at Indigitous #HACK SG (27–29 Nov 2026),
+An iOS app I led and built with three teammates in 48 hours at Indigitous #HACK SG (27–29 Nov 2026),
 for the YouVersion BridgeWord challenge.
 
 **[Watch the demo](https://youtu.be/yOhnSBFlQps)**
@@ -46,7 +46,8 @@ together:
 - **The pitch.** The demo script, the slides and the product film.
 
 **Teammates:** Jiawei built the Bible reader and the other-language pane. Kynaston built the plans,
-the Supabase backend and the translation pipeline. The original team repo is
+the Supabase backend and the translation pipeline. Amos was the fourth member of the team. The
+original team repo is
 [JWHaan/Valley](https://github.com/JWHaan/Valley); this is my copy of it.
 
 ## How it works
