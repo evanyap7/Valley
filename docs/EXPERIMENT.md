@@ -66,7 +66,7 @@ It breaks into four testable parts:
 <a id="task-t1"></a>
 ## Task T1 (timed, must)
 
-**Owner:** Evan (backup: Jiawei). **When:** 29 Nov morning at the venue, before rehearsal.
+**Owner:** Evan (backup: Jia Wei). **When:** 29 Nov morning at the venue, before rehearsal.
 
 1. Run P1–P4b on the demo iPhone 15 from `ProbeView`, and run `probe_translate.sh -n 20` from the laptop with `NETWORK_LABEL` set.
 2. Export the JSON and CSV, and paste the raw output into the "Raw probe output" appendix in [EVIDENCE.md](EVIDENCE.md#appendix-raw-probe-output).

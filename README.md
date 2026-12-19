@@ -45,7 +45,7 @@ together:
   iPhone over 5G, and wrote up the results with their limits in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 - **The pitch.** The demo script, the slides and the product film.
 
-**Teammates:** Jiawei built the Bible reader and the other-language pane. Kynaston built the plans,
+**Teammates:** Jia Wei built the Bible reader and the other-language pane. Kynaston built the plans,
 the Supabase backend and the translation pipeline. Amos was the fourth member of the team. The
 original team repo is
 [JWHaan/Valley](https://github.com/JWHaan/Valley); this is my copy of it.
@@ -158,7 +158,7 @@ Valley/                App source. Folder-synced, so new files just build
     Group/                 Community: "Start a group" sheet, group prayers, progress strip, verse sheet
     Library/               Highlights, saves, notes, prayers, Listen, streak
     Debug/ProbeView.swift  On-device probes (DEBUG only), see scripts/experiments/README.md
-  Services/, Data/       (Jiawei / Kynaston) BibleService, SupabaseService, seed plan data
+  Services/, Data/       (Jia Wei / Kynaston) BibleService, SupabaseService, seed plan data
   NavigateView.swift   Example of driving the reader from code
   Votd*.swift          Verse of the Day views
   CardView.swift       Bible text in a card layout
